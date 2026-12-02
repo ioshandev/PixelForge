@@ -1,0 +1,6 @@
+import { ArrowLeft, Blocks, Settings2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+export function StaticPage({ type }: { type: 'templates' | 'settings' }) {
+  const templates = type === 'templates'
+  return <div className="page-content"><Link className="back-link" to="/dashboard"><ArrowLeft size={15}/> Back to workspace</Link><div className="eyebrow">{templates ? 'START WITH A SPARK' : 'MAKE IT YOURS'}</div><h1>{templates ? 'Template library' : 'Settings'}</h1><p className="static-lead">{templates ? 'A collection of starting points for your next great idea.' : 'Your local workspace preferences.'}</p><div className="coming-card"><div className="coming-icon">{templates ? <Blocks/> : <Settings2/>}</div><h2>{templates ? 'Fresh canvases are on the way.' : 'Workspace settings are coming.'}</h2><p>{templates ? 'Template browsing and one-click project creation are planned for a later phase.' : 'Theme preferences are available from the top bar. Cloud accounts and sync will be added later.'}</p></div></div>
+}
